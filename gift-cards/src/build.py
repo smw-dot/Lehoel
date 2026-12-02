@@ -1,5 +1,5 @@
 """Builds Lehoel Hanukkah gift card HTML (dark + light) (render with render.js)."""
-import base64, math, random, pathlib
+import base64, random, pathlib
 
 SRC = pathlib.Path(__file__).parent
 OUT = SRC.parent
@@ -40,25 +40,18 @@ def sparkles(seed, n, w, h, color, avoid):
         s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{color}" opacity="{o:.2f}"/>')
     return "".join(s)
 
-def star_of_david(x, y, r, stroke, op):
-    pts = lambda a0: " ".join(f"{x+r*math.cos(math.radians(a0+120*k)):.1f},{y+r*math.sin(math.radians(a0+120*k)):.1f}" for k in range(3))
-    return (f'<g opacity="{op}" fill="none" stroke="{stroke}" stroke-width="1.4">'
-            f'<polygon points="{pts(-90)}"/><polygon points="{pts(90)}"/></g>')
-
 THEMES = {
   "dark": dict(bg="radial-gradient(ellipse at 74% 40%, #24665a 0%, #17463f 45%, #0e2e29 100%)",
                logo="lehoel-logo-ivory.png", ink="#f6efe0", sub="#d9c48f", rule="#c9a85a",
-               spark="#f3d68b", star="#d9b46a", border="rgba(217,180,106,.55)", tag="#1aa89d"),
+               spark="#f3d68b", border="rgba(217,180,106,.55)", tag="#1aa89d"),
   "light": dict(bg="radial-gradient(ellipse at 74% 40%, #fffaf0 0%, #f7efdf 55%, #eadfc8 100%)",
                logo="lehoel-logo.png", ink="#17463f", sub="#1aa89d", rule="#b8913f",
-               spark="#c9a24c", star="#1aa89d", border="rgba(23,70,63,.35)", tag="#b8913f"),
+               spark="#c9a24c", border="rgba(23,70,63,.35)", tag="#b8913f"),
 }
 
 def html(t):
     W, H = 1016, 642
     sp = sparkles(7, 140, W, H, t["spark"], lambda x, y: x < 470 and 120 < y < 560)
-    stars = (star_of_david(560, 92, 16, t["star"], .55) + star_of_david(965, 560, 22, t["star"], .4)
-             + star_of_david(938, 88, 11, t["star"], .5) + star_of_david(520, 560, 10, t["star"], .45))
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Frank+Ruhl+Libre:wght@500;700&family=Montserrat:wght@500;600&display=block" rel="stylesheet">
 <style>
@@ -89,7 +82,7 @@ svg.art{{position:absolute;inset:0}}
  <radialGradient id="glow"><stop offset="0" stop-color="#ffe7a0" stop-opacity=".28"/><stop offset="1" stop-color="#ffe7a0" stop-opacity="0"/></radialGradient>
 </defs>
 <ellipse cx="748" cy="240" rx="300" ry="230" fill="url(#glow)"/>
-{sp}{stars}
+{sp}
 {menorah(748, 128)}
 </svg>
 <div class="frame"></div>
