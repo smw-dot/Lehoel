@@ -6,7 +6,7 @@ const path = require('path');
   const b = await chromium.launch();
   const pg = await b.newPage({ viewport: { width: 1016, height: 642 }, deviceScaleFactor: 1 });
   for (const name of ['dark', 'light']) {
-    const base = path.join(out, `lehoel-hanukkah-gift-card-${name}`);
+    const base = path.join(out, `lehoel-chanukah-gift-card-${name}`);
     await pg.goto('file://' + base + '.html', { waitUntil: 'networkidle' });
     await pg.evaluate(() => document.fonts.ready);
     await pg.screenshot({ path: base + '.png' });

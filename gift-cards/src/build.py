@@ -1,4 +1,4 @@
-"""Builds Lehoel Hanukkah gift card HTML (dark + light) (render with render.js)."""
+"""Builds Lehoel Chanukah gift card HTML (dark + light) (render with render.js)."""
 import base64, random, pathlib
 
 SRC = pathlib.Path(__file__).parent
@@ -89,11 +89,11 @@ svg.art{{position:absolute;inset:0}}
 <div class="left">
  <img class="logo" src="data:image/png;base64,{b64(t['logo'])}">
  <div class="he">חנוכה שמח</div>
- <div class="en">Happy<br><i>Hanukkah</i></div>
+ <div class="en">Happy<br><i>Chanukah</i></div>
  <div class="rule"><span></span><b></b><span></span></div>
  <div class="tag">GIFT CARD</div>
 </div>
 </div></body></html>"""
 
 for name, t in THEMES.items():
-    (OUT / f"lehoel-hanukkah-gift-card-{name}.html").write_text(html(t), encoding="utf-8")
+    (OUT / f"lehoel-chanukah-gift-card-{name}.html").write_text(html(t), encoding="utf-8")
