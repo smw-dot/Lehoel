@@ -5,7 +5,7 @@ const path = require('path');
   const out = path.join(__dirname, '..');
   const b = await chromium.launch();
   const pg = await b.newPage({ viewport: { width: 1016, height: 642 }, deviceScaleFactor: 1 });
-  for (const name of ['dark', 'light']) {
+  for (const name of ['dark', 'light', '25', '40', '50', '100']) {
     const base = path.join(out, `lehoel-chanukah-gift-card-${name}`);
     await pg.goto('file://' + base + '.html', { waitUntil: 'networkidle' });
     await pg.evaluate(() => document.fonts.ready);

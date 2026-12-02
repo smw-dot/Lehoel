@@ -49,7 +49,9 @@ THEMES = {
                spark="#c9a24c", border="rgba(23,70,63,.35)", tag="#b8913f"),
 }
 
-def html(t):
+AMOUNTS = [25, 40, 50, 100]
+
+def html(t, amount=None):
     W, H = 1016, 642
     sp = sparkles(7, 140, W, H, t["spark"], lambda x, y: x < 470 and 120 < y < 560)
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8">
@@ -69,6 +71,9 @@ svg.art{{position:absolute;inset:0}}
 .rule{{display:flex;align-items:center;gap:12px;margin:26px 0 20px}}
 .rule span{{height:1px;width:70px;background:{t['rule']}}}
 .rule b{{width:7px;height:7px;transform:rotate(45deg);background:{t['rule']}}}
+.amt{{display:flex;align-items:center;gap:22px;margin-top:-4px}}
+.num{{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:76px;line-height:1;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1;color:{t['sub']}}}
+.amt .tag{{padding-top:8px}}
 .tag{{font-family:'Montserrat',sans-serif;font-weight:600;font-size:15px;letter-spacing:.42em;color:{t['ink']};opacity:.9}}
 </style></head><body><div class="card">
 <svg class="art" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
@@ -91,9 +96,11 @@ svg.art{{position:absolute;inset:0}}
  <div class="he">חנוכה שמח</div>
  <div class="en">Happy<br><i>Chanukah</i></div>
  <div class="rule"><span></span><b></b><span></span></div>
- <div class="tag">GIFT CARD</div>
+ {f'<div class="amt"><span class="num">${amount}</span><span class="tag">GIFT CARD</span></div>' if amount else '<div class="tag">GIFT CARD</div>'}
 </div>
 </div></body></html>"""
 
 for name, t in THEMES.items():
     (OUT / f"lehoel-chanukah-gift-card-{name}.html").write_text(html(t), encoding="utf-8")
+for amount in AMOUNTS:
+    (OUT / f"lehoel-chanukah-gift-card-{amount}.html").write_text(html(THEMES["dark"], amount), encoding="utf-8")
